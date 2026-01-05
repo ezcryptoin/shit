@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>SHITGit | HYIP Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: #fff;
+}
+
+header {
+    background: #111;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #00ff9c;
+    margin: 0;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #00ff9c;
+}
+
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.card {
+    background: #161616;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #00ff9c;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.stat-box {
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.stat-box span {
+    color: #00ff9c;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+select, input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: none;
+    background: #222;
+    color: #fff;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    background: #00ff9c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00cc7a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    border-bottom: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+
+footer {
+    background: #111;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SHITGit</h1>
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#investment">Investment</a>
+        <a href="#withdraw">Withdraw</a>
+    </nav>
+</header>
+
+<section id="dashboard">
+    <div class="card">
+        <h2>User Dashboard</h2>
+        <div class="stats">
+            <div class="stat-box">Balance<br><span id="balance">$1,000</span></div>
+            <div class="stat-box">Total Invested<br><span id="invested">$0</span></div>
+            <div class="stat-box">Total Income<br><span id="income">$0</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="investment">
+    <div class="card">
+        <h2>Investment Plan</h2>
+
+        <label>Pilih Plan</label>
+        <select id="plan">
+            <option value="0.03">Starter – 3% / day</option>
+            <option value="0.05">Advanced – 5% / day</option>
+            <option value="0.08">Pro – 8% / day</option>
+        </select>
+
+        <label>Jumlah Investasi ($)</label>
+        <input type="number" id="amount" placeholder="Minimal 50">
+
+        <button onclick="buyInvestment()">Buy Investment</button>
+    </div>
+
+    <div class="card">
+        <h2>Investment History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plan</th>
+                    <th>Amount</th>
+                    <th>Daily ROI</th>
+                </tr>
+            </thead>
+            <tbody id="history">
+                <tr><td colspan="3">No investment yet</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="withdraw">
+    <div class="card">
+        <h2>Withdraw</h2>
+
+        <label>Metode</label>
+        <select>
+            <option>USDT</option>
+            <option>BTC</option>
+            <option>ETH</option>
+            <option>BCA</option>
+            <option>BRI</option>
+            <option>BNI</option>
+            <option>Mandiri</option>
+        </select>
+
+        <label>Jumlah Withdraw</label>
+        <input type="number">
+
+        <button>Request Withdraw</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 SHITGit — HYIP Simulation Dashboard
+</footer>
+
+<script>
+let balance = 1000;
+let invested = 0;
+let income = 0;
+
+function updateUI() {
+    document.getElementById("balance").innerText = "$" + balance.toFixed(2);
+    document.getElementById("invested").innerText = "$" + invested.toFixed(2);
+    document.getElementById("income").innerText = "$" + income.toFixed(2);
+}
+
+function buyInvestment() {
+    let amount = Number(document.getElementById("amount").value);
+    let roi = Number(document.getElementById("plan").value);
+
+    if (amount <= 0 || amount > balance) {
+        alert("Saldo tidak cukup!");
+        return;
+    }
+
+    balance -= amount;
+    invested += amount;
+
+    let dailyIncome = amount * roi;
+    income += dailyIncome;
+    balance += dailyIncome;
+
+    let history = document.getElementById("history");
+    if (history.children[0].children.length === 1) history.innerHTML = "";
+
+    let row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${roi * 100}% / day</td>
+        <td>$${amount}</td>
+        <td>$${dailyIncome.toFixed(2)}</td>
+    `;
+    history.appendChild(row);
+
+    updateUI();
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
